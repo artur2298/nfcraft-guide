@@ -8,62 +8,62 @@
 <meta property="og:title" content="NFcraft — NFC-брелоки">
 <meta property="og:image" content="https://artur2298.github.io/nfcraft-guide/logo.jpg">
 <style>
-:root{--bg:#f3f9ff;--ink:#14263a;--muted:#46586b;--blue:#1d6fe0;--blue-d:#1556b3;--sun:#ffc93c;--card:#fff;--line:#d3e3f5;--ease:cubic-bezier(.16,1,.3,1)}
+/* ===== Цвета бренда: чёрный и белый ===== */
+:root{--black:#070707;--bg:#f4f4f2;--ink:#0b0b0b;--muted:#5c5c5c;--card:#fff;--line:#e0e0dd;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:10px}
+:focus-visible{outline:3px solid #8a8a8a;outline-offset:3px;border-radius:10px}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
 
-/* ===== Первый экран ===== */
-.hero{position:relative;background:linear-gradient(160deg,#1d6fe0,#1556b3);color:#fff;padding:64px 0 96px;text-align:center}
-.lang{position:absolute;top:14px;right:14px;display:flex;gap:6px;background:rgba(255,255,255,.15);padding:4px;border-radius:14px}
+/* ===== Первый экран: чёрный, как фон логотипа ===== */
+.hero{position:relative;background:var(--black);color:#fff;padding:56px 0 96px;text-align:center}
+.lang{position:absolute;top:14px;right:14px;display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:14px}
 .lang button{font:inherit;font-size:.85rem;font-weight:700;color:#fff;background:none;border:0;border-radius:10px;min-width:44px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
-/* логотип NFcraft на тёмной карточке */
-.logo{display:block;width:min(100%,360px);height:auto;margin:8px auto 0;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.35);background:#0b0b0b}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+/* логотип сливается с фоном: края плавно растворяются */
+.logo{display:block;width:min(100%,400px);height:auto;margin:10px auto 0;-webkit-mask-image:radial-gradient(ellipse 75% 70% at center,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at center,#000 60%,transparent 100%)}
 /* заголовок есть на логотипе, поэтому текст h1 только для читалок экрана */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero p{margin-top:22px!important}
-.hero p{font-size:1.1rem;max-width:30ch;margin:0 auto;opacity:.95}
+.hero p{font-size:1.05rem;max-width:30ch;margin:14px auto 0;color:#bdbdbd}
 
-/* ===== Кнопки-ссылки ===== */
+/* ===== Кнопки-ссылки: белые карточки, чёрные значки ===== */
 .links{display:grid;gap:12px;margin-top:-56px;position:relative}
-.link{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 18px;background:var(--card);border:2px solid var(--line);border-radius:20px;text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:0 4px 14px rgba(20,38,58,.06);transition:transform .2s var(--ease),border-color .2s}
-.link:hover{transform:translateY(-2px);border-color:var(--blue)}
+.link{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 18px;background:var(--card);border:2px solid var(--line);border-radius:20px;text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:transform .2s var(--ease),border-color .2s}
+.link:hover{transform:translateY(-2px);border-color:var(--ink)}
 .link:active{transform:scale(.98)}
 .link small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
-.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}
-.ico svg{width:28px;height:28px}
-.go{margin-left:auto;color:var(--blue);font-size:1.4rem}
-/* главная кнопка — настройка брелока */
-.link.main{background:var(--sun);border-color:var(--sun);font-size:1.25rem;min-height:84px}
-.link.main small{color:var(--ink)}
-.link.main .go{color:var(--ink)}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--ink)}
+.ico svg{width:26px;height:26px}
+.go{margin-left:auto;font-size:1.4rem;transition:transform .2s var(--ease)}
+.link:hover .go{transform:translateX(4px)}
+/* главная кнопка — настройка брелока: толстая чёрная рамка */
+.link.main{border:3px solid var(--ink);font-size:1.15rem;min-height:86px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.link.main .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.2rem}
 
-/* ===== Блок для бизнеса ===== */
-.biz{margin-top:48px;background:var(--ink);color:#fff;border-radius:26px;padding:28px 22px}
+/* ===== Блок для бизнеса: чёрный ===== */
+.biz{margin-top:48px;background:var(--black);color:#fff;border-radius:26px;padding:28px 22px}
 .biz h2{font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.15;margin-bottom:10px}
-.biz p{color:#d6e2ee;margin-bottom:18px}
-.btn{display:block;text-align:center;background:var(--sun);color:var(--ink);font-weight:800;font-size:1.15rem;text-decoration:none;border-radius:16px;padding:16px 20px;min-height:58px;transition:transform .2s var(--ease)}
-.btn:hover{transform:translateY(-2px)}
+.biz p{color:#bdbdbd;margin-bottom:18px}
+.btn{display:block;text-align:center;background:#fff;color:var(--ink);font-weight:800;font-size:1.15rem;text-decoration:none;border-radius:16px;padding:16px 20px;min-height:58px;transition:transform .2s var(--ease),opacity .2s}
+.btn:hover{transform:translateY(-2px);opacity:.9}
 .btn:active{transform:scale(.98)}
 details{margin-top:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";margin-left:auto;color:var(--sun);font-size:1.3rem}
+summary::after{content:"＋";margin-left:auto;font-size:1.3rem}
 details[open] summary::after{content:"−"}
 table{width:100%;border-collapse:collapse;margin-top:6px}
-td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-td:last-child{text-align:right;font-weight:700;color:var(--sun)}
+td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#cfcfcf}
+td:last-child{text-align:right;font-weight:800;color:#fff}
 
 /* ===== Контакты ===== */
 .contacts{margin-top:48px}
 .contacts h2{font-size:1.6rem;margin-bottom:12px}
 .contacts .links{margin-top:0}
 
-footer{margin-top:56px;background:var(--ink);color:#c9d6e3;text-align:center;padding:28px 18px;font-size:.8rem}
+footer{margin-top:56px;background:var(--black);color:#9a9a9a;text-align:center;padding:28px 18px;font-size:.8rem}
 footer b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -89,23 +89,23 @@ footer b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
 <!-- главные ссылки -->
 <nav class="links" aria-label="Ссылки" data-ta="nav">
 <a class="link main" id="setup" href="nastroika.html">
- <span class="ico" style="background:var(--blue)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="5"/><path d="M12 11l8-8M17 6l3 3M15 8l2 2"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="5"/><path d="M12 11l8-8M17 6l3 3M15 8l2 2"/></svg></span>
  <span data-t="setup">Настроить свой брелок<small>Пошаговая инструкция, 2 минуты</small></span><span class="go" aria-hidden="true">→</span></a>
 
 <a class="link" href="https://www.instagram.com/nfcraft_daugavpils/" target="_blank" rel="noopener">
- <span class="ico" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
  <span>Instagram<small>@nfcraft_daugavpils</small></span><span class="go" aria-hidden="true">→</span></a>
 
 <a class="link" href="https://www.tiktok.com/@nfcraft" target="_blank" rel="noopener">
- <span class="ico" style="background:#111" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v12a4 4 0 1 1-4-4"/><path d="M13 3c.5 3 2.5 5 6 5"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v12a4 4 0 1 1-4-4"/><path d="M13 3c.5 3 2.5 5 6 5"/></svg></span>
  <span>TikTok<small>@nfcraft</small></span><span class="go" aria-hidden="true">→</span></a>
 
 <a class="link" href="https://www.youtube.com/channel/UCbz_mu49nsXvTckVArhyHZA" target="_blank" rel="noopener">
- <span class="ico" style="background:#e62117" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
  <span>YouTube<small>NFCraft_</small></span><span class="go" aria-hidden="true">→</span></a>
 
 <a class="link" href="https://www.jalatvia.lv/katalogs/nfcraft" target="_blank" rel="noopener">
- <span class="ico" style="background:var(--mint,#2bb673)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
  <span data-t="cat">Купить в каталоге<small>3 модели, 12 цветов, 5 €</small></span><span class="go" aria-hidden="true">→</span></a>
 </nav>
 
@@ -131,16 +131,16 @@ footer b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
 <h2 id="h-con" data-t="conH">Связаться с нами</h2>
 <div class="links">
 <a class="link" href="https://t.me/ArtursDav" target="_blank" rel="noopener">
- <span class="ico" style="background:#229ed9" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4 3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4 3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
  <span>Telegram<small>@ArtursDav</small></span><span class="go" aria-hidden="true">→</span></a>
 
 <a class="link" href="mailto:davidansarturs@gmail.com">
- <span class="ico" style="background:var(--blue-d)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
  <span data-t="mail">E-mail<small>davidansarturs@gmail.com</small></span><span class="go" aria-hidden="true">→</span></a>
 
 <!-- телефон: показывается, только если номер вписан в PHONE ниже -->
 <a class="link" id="phone" hidden>
- <span class="ico" style="background:#2bb673" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
+ <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
  <span><span data-t="call">Позвонить</span><small id="phoneTxt"></small></span><span class="go" aria-hidden="true">→</span></a>
 </div>
 </section>

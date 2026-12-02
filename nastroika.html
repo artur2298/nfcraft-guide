@@ -6,7 +6,8 @@
 <title>Настрой свой NFC-брелок за 2 минуты</title>
 <meta name="description" content="Простая инструкция: как записать ссылку, текст, контакт или Wi-Fi на NFC-брелок.">
 <style>
-:root{--bg:#f3f9ff;--ink:#14263a;--muted:#46586b;--blue:#1d6fe0;--blue-d:#1556b3;--sun:#ffc93c;--mint:#2bb673;--card:#fff;--line:#d3e3f5}
+/* цвета бренда: чёрный и белый (зелёный — только «готово») */
+:root{--bg:#f4f4f2;--ink:#0b0b0b;--muted:#5c5c5c;--blue:#0b0b0b;--blue-d:#000;--sun:#ffffff;--mint:#2bb673;--card:#fff;--line:#e0e0dd}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -16,8 +17,8 @@ h2{font-size:clamp(1.6rem,6vw,2.2rem)}
 p{margin:0 0 1em}
 section{padding:48px 20px;max-width:760px;margin:0 auto}
 a{color:var(--blue-d)}
-:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:8px}
-.hero{position:relative;background:linear-gradient(160deg,#1d6fe0,#1556b3);color:#fff;max-width:none;text-align:center;padding:72px 20px 64px}
+:focus-visible{outline:3px solid #8a8a8a;outline-offset:3px;border-radius:8px}
+.hero{position:relative;background:#070707;color:#fff;max-width:none;text-align:center;padding:72px 20px 64px}
 .hero>div{max-width:680px;margin:auto}
 .hero p{font-size:1.15rem}
 /* переключатель языка в правом верхнем углу */
@@ -52,17 +53,17 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .num{width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;font-size:2rem;font-weight:800;display:grid;place-items:center}
 .done .num{background:var(--mint)}
 .txt{font-size:1.2rem;font-weight:700}
-.ill{grid-column:1/-1;background:#eaf3ff;border-radius:18px;text-align:center;font-size:3rem;padding:14px}
+.ill{grid-column:1/-1;background:#f0f0ee;border-radius:18px;text-align:center;font-size:3rem;padding:14px}
 .ill small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
 .ok{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-weight:700;cursor:pointer;min-height:48px}
 .ok input{width:30px;height:30px;accent-color:var(--mint)}
-#win{display:none;text-align:center;background:var(--sun);border-radius:24px;padding:24px;margin-top:20px;font-size:1.3rem;font-weight:700}
+#win{display:none;text-align:center;background:var(--ink);color:#fff;border-radius:24px;padding:24px;margin-top:20px;font-size:1.3rem;font-weight:700}
 #win.show{display:block;animation:pop .4s}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 .ideas{display:grid;gap:14px}
 .ideas h3{font-size:1.3rem;margin-bottom:.3em}
 .ideas p{margin:0;color:var(--muted)}
-.ideas code{display:block;margin-top:8px;background:#eaf3ff;border-radius:10px;padding:8px 12px;font-size:.9rem;word-break:break-all;color:var(--ink)}
+.ideas code{display:block;margin-top:8px;background:#f0f0ee;border-radius:10px;padding:8px 12px;font-size:.9rem;word-break:break-all;color:var(--ink)}
 details{background:var(--card);border:2px solid var(--line);border-radius:20px;margin-bottom:12px}
 summary{font-weight:700;padding:18px 20px;cursor:pointer;min-height:56px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
