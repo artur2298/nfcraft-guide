@@ -2,76 +2,151 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
 <title>NFcraft — NFC-брелоки</title>
-<meta name="description" content="NFcraft: NFC-брелоки из Даугавпилса. Настройка брелока, наши соцсети, каталог и контакты.">
+<meta name="description" content="NFcraft: NFC-брелоки на 3D-принтере из Даугавпилса. Настройка брелока, соцсети, каталог и контакты.">
 <meta property="og:title" content="NFcraft — NFC-брелоки">
 <meta property="og:image" content="https://artur2298.github.io/nfcraft-guide/logo.jpg">
+<!-- шрифт Manrope: кириллица и латышские буквы -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== Цвета бренда: чёрный и белый ===== */
-:root{--black:#070707;--bg:#f4f4f2;--ink:#0b0b0b;--muted:#5c5c5c;--card:#fff;--line:#e0e0dd;--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}
+/* ===== Цвета бренда: только чёрный и белый ===== */
+:root{
+ --black:#070707; --ink:#0b0b0b; --white:#fff; --paper:#f3f3f1;
+ --grey:#8d8d8d; --line-d:rgba(255,255,255,.14); --line-l:rgba(0,0,0,.12);
+ --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font:17px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #8a8a8a;outline-offset:3px;border-radius:10px}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px}
-
-/* ===== Первый экран: чёрный, как фон логотипа ===== */
-.hero{position:relative;background:var(--black);color:#fff;padding:56px 0 96px;text-align:center}
-.lang{position:absolute;top:14px;right:14px;display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:14px}
-.lang button{font:inherit;font-size:.85rem;font-weight:700;color:#fff;background:none;border:0;border-radius:10px;min-width:44px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
-/* логотип сливается с фоном: края плавно растворяются */
-.logo{display:block;width:min(100%,400px);height:auto;margin:10px auto 0;-webkit-mask-image:radial-gradient(ellipse 75% 70% at center,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at center,#000 60%,transparent 100%)}
-/* заголовок есть на логотипе, поэтому текст h1 только для читалок экрана */
+:focus-visible{outline:2px solid var(--grey);outline-offset:4px;border-radius:12px}
+.wrap{max-width:620px;margin:0 auto;padding:0 22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero p{font-size:1.05rem;max-width:30ch;margin:14px auto 0;color:#bdbdbd}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(2.1rem,9vw,3.2rem)}
 
-/* ===== Кнопки-ссылки: белые карточки, чёрные значки ===== */
-.links{display:grid;gap:12px;margin-top:-56px;position:relative}
-.link{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 18px;background:var(--card);border:2px solid var(--line);border-radius:20px;text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:transform .2s var(--ease),border-color .2s}
-.link:hover{transform:translateY(-2px);border-color:var(--ink)}
-.link:active{transform:scale(.98)}
-.link small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
-.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--ink)}
-.ico svg{width:26px;height:26px}
-.go{margin-left:auto;font-size:1.4rem;transition:transform .2s var(--ease)}
-.link:hover .go{transform:translateX(4px)}
-/* главная кнопка — настройка брелока: толстая чёрная рамка */
-.link.main{border:3px solid var(--ink);font-size:1.15rem;min-height:86px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
-.link.main .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.2rem}
+/* ===== Первый экран ===== */
+.hero{position:relative;overflow:hidden;min-height:92svh;display:flex;align-items:center;padding:84px 0 64px;text-align:center}
+/* лёгкое «зерно», чтобы чёрный не был плоским */
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lang{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:2px;border:1px solid var(--line-d);padding:3px;border-radius:999px}
+.lang button{font:inherit;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--grey);background:none;border:0;border-radius:999px;min-width:44px;min-height:36px;cursor:pointer;transition:color .2s,background .2s}
+.lang button:hover{color:var(--white)}
+.lang button[aria-pressed=true]{background:var(--white);color:var(--ink)}
+.brand{position:relative;width:min(100%,340px);margin:0 auto}
+/* NFC-волны расходятся от логотипа */
+.waves{position:absolute;left:50%;top:50%;width:0;height:0}
+.waves i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border:1px solid rgba(255,255,255,.22);border-radius:50%;opacity:0;animation:wave 4.8s var(--ease) infinite}
+.waves i:nth-child(2){animation-delay:1.6s}
+.waves i:nth-child(3){animation-delay:3.2s}
+@keyframes wave{0%{transform:scale(.35);opacity:0}15%{opacity:1}100%{transform:scale(1.9);opacity:0}}
+.logo{position:relative;display:block;width:100%;height:auto;
+ -webkit-mask-image:radial-gradient(ellipse 72% 68% at center,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at center,#000 58%,transparent 100%)}
+.hero h2{font-size:clamp(2.6rem,12.5vw,4.4rem);margin:34px 0 18px}
+/* первая строка серая, результат — белый */
+.hero h2{color:#6e6e6e}
+.hero h2 em{font-style:normal;color:var(--white)}
+.lead{color:#b9b9b9;max-width:32ch;margin:0 auto 32px;font-size:1.05rem}
+.ctas{display:grid;gap:12px;max-width:380px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 26px;border-radius:999px;font-weight:800;font-size:1.05rem;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn-w{background:var(--white);color:var(--ink)}
+.btn-w:hover{transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--line-d);color:var(--white)}
+.btn-o:hover{border-color:var(--white)}
+.btn .ar{transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.down{position:absolute;bottom:18px;left:50%;width:1px;height:42px;background:linear-gradient(var(--white),transparent);opacity:.4;animation:down 2.4s ease-in-out infinite}
+@keyframes down{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
-/* ===== Блок для бизнеса: чёрный ===== */
-.biz{margin-top:48px;background:var(--black);color:#fff;border-radius:26px;padding:28px 22px}
-.biz h2{font-size:clamp(1.6rem,7vw,2.1rem);line-height:1.15;margin-bottom:10px}
-.biz p{color:#bdbdbd;margin-bottom:18px}
-.btn{display:block;text-align:center;background:#fff;color:var(--ink);font-weight:800;font-size:1.15rem;text-decoration:none;border-radius:16px;padding:16px 20px;min-height:58px;transition:transform .2s var(--ease),opacity .2s}
-.btn:hover{transform:translateY(-2px);opacity:.9}
-.btn:active{transform:scale(.98)}
-details{margin-top:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+/* ===== Бегущая строка ===== */
+.marquee{background:var(--white);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:1px solid var(--ink)}
+.marquee div{display:inline-block;padding:16px 0;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;animation:run 26s linear infinite}
+.marquee span{padding-right:14px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ===== Светлый блок: соцсети и каталог ===== */
+.light{background:var(--paper);color:var(--ink);padding:72px 0}
+.light .kicker{color:#6b6b6b}
+.light h2{margin:10px 0 28px}
+/* плитки: Instagram широкий сверху, TikTok и YouTube под ним */
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.soc.big{grid-column:1/-1;aspect-ratio:2.4}
+.soc{min-width:0;aspect-ratio:1.3;background:var(--ink);color:var(--white);border-radius:22px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;transition:transform .3s var(--ease)}
+.soc:hover{transform:translateY(-4px) rotate(-1deg)}
+.soc svg{width:30px;height:30px}
+.soc b{font-size:1.1rem;line-height:1.15}
+.soc small{display:block;font-weight:500;font-size:.8rem;color:var(--grey);margin-top:3px;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;gap:16px;margin-top:10px;padding:20px;border-radius:22px;background:var(--white);border:1.5px solid var(--ink);transition:background .25s,color .25s}
+.row:hover{background:var(--ink);color:var(--white)}
+.row svg{flex:none;width:30px;height:30px}
+.row b{display:block;font-size:1.1rem}
+.row small{color:#6b6b6b;font-size:.85rem;transition:color .25s}
+.row:hover small{color:var(--grey)}
+.row .ar{margin-left:auto;font-size:1.4rem;transition:transform .25s var(--ease)}
+.row:hover .ar{transform:translateX(4px)}
+
+/* ===== Как это работает ===== */
+.how{padding:80px 0}
+.how h2{margin:10px 0 34px}
+.steps{list-style:none;border-top:1px solid var(--line-d)}
+.steps li{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line-d)}
+.steps .n{font-weight:800;font-size:2.6rem;line-height:1;color:#3d3d3d;letter-spacing:-.04em}
+.steps p{color:#b9b9b9}
+.steps p b{display:block;color:var(--white);font-size:1.25rem;margin-bottom:2px}
+.more{display:inline-flex;gap:10px;margin-top:28px;font-weight:700;border-bottom:1.5px solid var(--white);padding-bottom:4px}
+.more:hover .ar{transform:translateX(4px)}
+.more .ar{transition:transform .25s var(--ease)}
+
+/* ===== Для бизнеса: белый блок, крупный текст ===== */
+.biz{background:var(--white);color:var(--ink);padding:80px 0;border-radius:36px 36px 0 0}
+.biz .kicker{color:#6b6b6b}
+.biz h2{font-size:clamp(2.2rem,10vw,3.5rem);margin:12px 0 18px}
+.biz p{color:#4a4a4a;max-width:40ch;margin-bottom:28px}
+.btn-b{background:var(--ink);color:var(--white);max-width:380px}
+.btn-b:hover{transform:translateY(-2px)}
+details{margin-top:34px;border-top:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:60px;font-weight:800;font-size:1.1rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";margin-left:auto;font-size:1.3rem}
-details[open] summary::after{content:"−"}
-table{width:100%;border-collapse:collapse;margin-top:6px}
-td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#cfcfcf}
-td:last-child{text-align:right;font-weight:800;color:#fff}
+summary::after{content:"+";font-size:1.6rem;font-weight:500;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+table{width:100%;border-collapse:collapse}
+td{padding:13px 0;border-top:1px solid var(--line-l)}
+td:last-child{text-align:right;font-weight:800;font-size:1.1rem}
 
 /* ===== Контакты ===== */
-.contacts{margin-top:48px}
-.contacts h2{font-size:1.6rem;margin-bottom:12px}
-.contacts .links{margin-top:0}
+.contacts{padding:80px 0 40px}
+.contacts h2{margin:10px 0 26px}
+.ct{display:flex;align-items:center;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line-d);transition:padding .3s var(--ease)}
+.ct:first-of-type{border-top:1px solid var(--line-d)}
+.ct:hover{padding-left:14px}
+.ct svg{flex:none;width:26px;height:26px;color:var(--grey);transition:color .25s}
+.ct:hover svg{color:var(--white)}
+.ct b{display:block;font-size:1.2rem}
+.ct small{color:var(--grey);font-size:.9rem}
+.ct .ar{margin-left:auto;font-size:1.4rem;color:var(--grey);transition:color .25s,transform .25s var(--ease)}
+.ct:hover .ar{color:var(--white);transform:translateX(4px)}
 
-footer{margin-top:56px;background:var(--black);color:#9a9a9a;text-align:center;padding:28px 18px;font-size:.8rem}
-footer b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+footer{padding:36px 0 44px;text-align:center;color:#6f6f6f;font-size:.75rem}
+footer b{display:block;color:var(--white);font-size:1.1rem;letter-spacing:-.02em;margin-bottom:10px}
+footer p{max-width:46ch;margin:0 auto}
+
+/* ===== Плавное появление при прокрутке ===== */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header class="hero">
-<!-- кнопки выбора языка (как на странице настройки) -->
+<!-- выбор языка (общий с инструкцией) -->
 <div class="lang" role="group" aria-label="Язык / Valoda / Language">
 <button data-lang="lv" lang="lv" aria-pressed="false">LV</button>
 <button data-lang="ru" lang="ru" aria-pressed="true">RU</button>
@@ -79,43 +154,70 @@ footer b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
 </div>
 <div class="wrap">
 <h1 class="sr">NFcraft</h1>
-<img class="logo" src="logo.jpg" width="900" height="390" alt="NFcraft — NFC keychains">
-<p data-t="lead">NFC-брелоки: приложи к телефону — и откроется нужная ссылка. Печатаем в Даугавпилсе.</p>
+<div class="brand">
+ <div class="waves" aria-hidden="true"><i></i><i></i><i></i></div>
+ <img class="logo" src="logo.jpg" width="900" height="390" alt="NFcraft — NFC keychains">
 </div>
+<h2 data-t="heroH">Приложи —<br><em>и открылось.</em></h2>
+<p class="lead" data-t="lead">NFC-брелоки на 3D-принтере. Одно касание телефона — Instagram, отзыв, Wi-Fi или контакт.</p>
+<div class="ctas">
+ <a class="btn btn-w" id="setup" href="nastroika.html"><span data-t="ctaSetup">Настроить брелок</span><span class="ar" aria-hidden="true">→</span></a>
+ <a class="btn btn-o" href="#biz" data-t="ctaBiz">Для бизнеса</a>
+</div>
+</div>
+<span class="down" aria-hidden="true"></span>
 </header>
 
-<main class="wrap">
+<!-- бегущая строка: что можно записать на брелок -->
+<div class="marquee" aria-hidden="true"><div><span data-t="mq"></span><span data-t="mq"></span></div></div>
 
-<!-- главные ссылки -->
-<nav class="links" aria-label="Ссылки" data-ta="nav">
-<a class="link main" id="setup" href="nastroika.html">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="15" r="5"/><path d="M12 11l8-8M17 6l3 3M15 8l2 2"/></svg></span>
- <span data-t="setup">Настроить свой брелок<small>Пошаговая инструкция, 2 минуты</small></span><span class="go" aria-hidden="true">→</span></a>
+<main>
 
-<a class="link" href="https://www.instagram.com/nfcraft_daugavpils/" target="_blank" rel="noopener">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
- <span>Instagram<small>@nfcraft_daugavpils</small></span><span class="go" aria-hidden="true">→</span></a>
+<!-- соцсети и каталог -->
+<section class="light">
+<div class="wrap">
+<p class="kicker rv">NFcraft</p>
+<h2 class="rv" data-t="socH">Мы в соцсетях</h2>
+<div class="socials rv">
+ <a class="soc big" href="https://www.instagram.com/nfcraft_daugavpils/" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+  <b>Instagram<small>@nfcraft_daugavpils</small></b></a>
+ <a class="soc" href="https://www.tiktok.com/@nfcraft" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v12a4 4 0 1 1-4-4"/><path d="M13 3c.5 3 2.5 5 6 5"/></svg>
+  <b>TikTok<small>@nfcraft</small></b></a>
+ <a class="soc" href="https://www.youtube.com/channel/UCbz_mu49nsXvTckVArhyHZA" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+  <b>YouTube<small>NFCraft_</small></b></a>
+</div>
+<a class="row rv" href="https://www.jalatvia.lv/katalogs/nfcraft" target="_blank" rel="noopener">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+ <span><b data-t="catT">Купить в каталоге</b><small data-t="catS">3 модели · 12 цветов · 5 €</small></span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+</section>
 
-<a class="link" href="https://www.tiktok.com/@nfcraft" target="_blank" rel="noopener">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3v12a4 4 0 1 1-4-4"/><path d="M13 3c.5 3 2.5 5 6 5"/></svg></span>
- <span>TikTok<small>@nfcraft</small></span><span class="go" aria-hidden="true">→</span></a>
-
-<a class="link" href="https://www.youtube.com/channel/UCbz_mu49nsXvTckVArhyHZA" target="_blank" rel="noopener">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
- <span>YouTube<small>NFCraft_</small></span><span class="go" aria-hidden="true">→</span></a>
-
-<a class="link" href="https://www.jalatvia.lv/katalogs/nfcraft" target="_blank" rel="noopener">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
- <span data-t="cat">Купить в каталоге<small>3 модели, 12 цветов, 5 €</small></span><span class="go" aria-hidden="true">→</span></a>
-</nav>
+<!-- как это работает -->
+<section class="how">
+<div class="wrap">
+<p class="kicker rv" data-t="howK">3 шага</p>
+<h2 class="rv" data-t="howH">Как это работает</h2>
+<ol class="steps">
+ <li class="rv"><span class="n">01</span><p data-t="how1"><b>Выбери</b>Цвет и форму брелока.</p></li>
+ <li class="rv"><span class="n">02</span><p data-t="how2"><b>Запиши</b>Ссылку через бесплатное приложение NFC Tools.</p></li>
+ <li class="rv"><span class="n">03</span><p data-t="how3"><b>Приложи</b>Телефон сам откроет нужное. Без приложений.</p></li>
+</ol>
+<a class="more rv" id="setup2" href="nastroika.html"><span data-t="howBtn">Пошаговая инструкция</span><span class="ar" aria-hidden="true">→</span></a>
+</div>
+</section>
 
 <!-- предложение для бизнеса -->
-<section class="biz" aria-labelledby="h-biz">
-<h2 id="h-biz" data-t="bizH">Свой бизнес, клуб или студия?</h2>
-<p data-t="bizP">Сделаем 3 брелока с вашим названием бесплатно. Клиент прикладывает телефон — и сразу попадает в ваш Instagram, на отзыв Google или сайт.</p>
-<a class="btn" href="https://ig.me/m/nfcraft_daugavpils" target="_blank" rel="noopener" data-t="bizBtn">Хочу 3 брелока бесплатно</a>
-<details>
-<summary data-t="priceH">Цены для бизнеса</summary>
+<section class="biz" id="biz" aria-labelledby="h-biz">
+<div class="wrap">
+<p class="kicker rv" data-t="bizK">Для бизнеса</p>
+<h2 class="rv" id="h-biz" data-t="bizH">3 брелока с вашим названием — бесплатно.</h2>
+<p class="rv" data-t="bizP">Клиент прикладывает телефон и сразу попадает в ваш Instagram, на отзыв Google или сайт. Попробуйте — понравится, закажете.</p>
+<a class="btn btn-b rv" href="https://ig.me/m/nfcraft_daugavpils" target="_blank" rel="noopener"><span data-t="bizBtn">Хочу бесплатные брелоки</span><span class="ar" aria-hidden="true">→</span></a>
+<details class="rv">
+<summary data-t="priceH">Цены</summary>
 <table>
 <tr><td data-t="p1">5–9 шт.</td><td>5 €</td></tr>
 <tr><td data-t="p2">10–24 шт.</td><td>4,50 €</td></tr>
@@ -124,36 +226,40 @@ footer b{display:block;color:#fff;font-size:1rem;margin-bottom:8px}
 <tr><td data-t="p5">100+ шт.</td><td>3 €</td></tr>
 </table>
 </details>
+</div>
 </section>
 
 <!-- контакты -->
 <section class="contacts" aria-labelledby="h-con">
-<h2 id="h-con" data-t="conH">Связаться с нами</h2>
-<div class="links">
-<a class="link" href="https://t.me/ArtursDav" target="_blank" rel="noopener">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 4 3 11l5 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
- <span>Telegram<small>@ArtursDav</small></span><span class="go" aria-hidden="true">→</span></a>
-
-<a class="link" href="mailto:davidansarturs@gmail.com">
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
- <span data-t="mail">E-mail<small>davidansarturs@gmail.com</small></span><span class="go" aria-hidden="true">→</span></a>
-
+<div class="wrap">
+<p class="kicker rv">NFcraft</p>
+<h2 class="rv" id="h-con" data-t="conH">Связаться</h2>
+<a class="ct rv" href="https://t.me/ArtursDav" target="_blank" rel="noopener">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l5 2 2 6 3-4 5 4z"/></svg>
+ <span><b>Telegram</b><small>@ArtursDav</small></span><span class="ar" aria-hidden="true">→</span></a>
+<a class="ct rv" href="mailto:davidansarturs@gmail.com">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+ <span><b data-t="mail">E-mail</b><small>davidansarturs@gmail.com</small></span><span class="ar" aria-hidden="true">→</span></a>
 <!-- телефон: показывается, только если номер вписан в PHONE ниже -->
-<a class="link" id="phone" hidden>
- <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
- <span><span data-t="call">Позвонить</span><small id="phoneTxt"></small></span><span class="go" aria-hidden="true">→</span></a>
+<a class="ct rv" id="phone" hidden>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+ <span><b data-t="call">Позвонить</b><small id="phoneTxt"></small></span><span class="ar" aria-hidden="true">→</span></a>
 </div>
 </section>
 
 </main>
 
 <footer>
+<div class="wrap">
 <b>NFcraft</b>
 <!-- эта строка нужна для JAL, на всех языках остаётся по-латышски -->
 <p lang="lv">SMU ir tapis Junior Achievement Latvia programmas «Skolēnu mācību uzņēmums» ietvaros sadarbībā ar Daugavpils Saskaņas pamatskolu</p>
+</div>
 </footer>
 
 <script>
+document.documentElement.classList.add("js");
+
 // ===== Номер телефона. Пусто — кнопка «Позвонить» скрыта =====
 const PHONE = "+371 28986509";
 
@@ -161,42 +267,66 @@ const PHONE = "+371 28986509";
 const T={
 ru:{
  title:"NFcraft — NFC-брелоки",
- nav:"Ссылки",
- lead:"NFC-брелоки: приложи к телефону — и откроется нужная ссылка. Печатаем в Даугавпилсе.",
- setup:"Настроить свой брелок<small>Пошаговая инструкция, 2 минуты</small>",
- cat:"Купить в каталоге<small>3 модели, 12 цветов, 5 €</small>",
- bizH:"Свой бизнес, клуб или студия?",
- bizP:"Сделаем 3 брелока с вашим названием бесплатно. Клиент прикладывает телефон — и сразу попадает в ваш Instagram, на отзыв Google или сайт.",
- bizBtn:"Хочу 3 брелока бесплатно",
- priceH:"Цены для бизнеса",
+ heroH:"Приложи —<br><em>и открылось.</em>",
+ lead:"NFC-брелоки на 3D-принтере. Одно касание телефона — Instagram, отзыв, Wi-Fi или контакт.",
+ ctaSetup:"Настроить брелок", ctaBiz:"Для бизнеса",
+ mq:"Instagram ✦ Отзыв Google ✦ Wi-Fi без пароля ✦ Визитка ✦ Сайт ✦ Telegram ✦ ",
+ socH:"Мы в соцсетях",
+ catT:"Купить в каталоге", catS:"3 модели · 12 цветов · 5 €",
+ howK:"3 шага", howH:"Как это работает",
+ how1:"<b>Выбери</b>Цвет и форму брелока.",
+ how2:"<b>Запиши</b>Ссылку через бесплатное приложение NFC Tools.",
+ how3:"<b>Приложи</b>Телефон сам откроет нужное. Без приложений.",
+ howBtn:"Пошаговая инструкция",
+ bizK:"Для бизнеса",
+ bizH:"3 брелока с вашим названием — бесплатно.",
+ bizP:"Клиент прикладывает телефон и сразу попадает в ваш Instagram, на отзыв Google или сайт. Попробуйте — понравится, закажете.",
+ bizBtn:"Хочу бесплатные брелоки",
+ priceH:"Цены",
  p1:"5–9 шт.",p2:"10–24 шт.",p3:"25–49 шт.",p4:"50–99 шт.",p5:"100+ шт.",
- conH:"Связаться с нами", mail:"E-mail<small>davidansarturs@gmail.com</small>", call:"Позвонить"
+ conH:"Связаться", mail:"E-mail", call:"Позвонить"
 },
 lv:{
  title:"NFcraft — NFC piekariņi",
- nav:"Saites",
- lead:"NFC piekariņi: pieliec pie telefona — un atveras vajadzīgā saite. Drukājam Daugavpilī.",
- setup:"Iestatīt savu piekariņu<small>Instrukcija pa soļiem, 2 minūtes</small>",
- cat:"Pirkt katalogā<small>3 modeļi, 12 krāsas, 5 €</small>",
- bizH:"Tev ir savs bizness, klubs vai studija?",
- bizP:"Uztaisīsim 3 piekariņus ar jūsu nosaukumu bez maksas. Klients pieliek telefonu — un uzreiz nonāk jūsu Instagram, Google atsauksmēs vai mājaslapā.",
- bizBtn:"Gribu 3 piekariņus bez maksas",
- priceH:"Cenas uzņēmumiem",
+ heroH:"Pieliec —<br><em>un atvērās.</em>",
+ lead:"NFC piekariņi no 3D printera. Viens telefona pieskāriens — Instagram, atsauksme, Wi-Fi vai kontakts.",
+ ctaSetup:"Iestatīt piekariņu", ctaBiz:"Uzņēmumiem",
+ mq:"Instagram ✦ Google atsauksme ✦ Wi-Fi bez paroles ✦ Vizītkarte ✦ Mājaslapa ✦ Telegram ✦ ",
+ socH:"Mēs sociālajos tīklos",
+ catT:"Pirkt katalogā", catS:"3 modeļi · 12 krāsas · 5 €",
+ howK:"3 soļi", howH:"Kā tas strādā",
+ how1:"<b>Izvēlies</b>Piekariņa krāsu un formu.",
+ how2:"<b>Ieraksti</b>Saiti ar bezmaksas lietotni NFC Tools.",
+ how3:"<b>Pieliec</b>Telefons pats atvērs vajadzīgo. Bez lietotnēm.",
+ howBtn:"Instrukcija pa soļiem",
+ bizK:"Uzņēmumiem",
+ bizH:"3 piekariņi ar jūsu nosaukumu — bez maksas.",
+ bizP:"Klients pieliek telefonu un uzreiz nonāk jūsu Instagram, Google atsauksmēs vai mājaslapā. Pamēģiniet — ja patiks, pasūtīsiet.",
+ bizBtn:"Gribu bezmaksas piekariņus",
+ priceH:"Cenas",
  p1:"5–9 gab.",p2:"10–24 gab.",p3:"25–49 gab.",p4:"50–99 gab.",p5:"100+ gab.",
- conH:"Sazināties ar mums", mail:"E-pasts<small>davidansarturs@gmail.com</small>", call:"Zvanīt"
+ conH:"Sazināties", mail:"E-pasts", call:"Zvanīt"
 },
 en:{
  title:"NFcraft — NFC keychains",
- nav:"Links",
- lead:"NFC keychains: tap one to your phone — and the right link opens. Printed in Daugavpils, Latvia.",
- setup:"Set up your keychain<small>Step-by-step guide, 2 minutes</small>",
- cat:"Buy in the catalogue<small>3 models, 12 colours, €5</small>",
- bizH:"Own a business, club or studio?",
- bizP:"We'll make 3 keychains with your name for free. A customer taps their phone — and lands right on your Instagram, Google review page or website.",
- bizBtn:"I want 3 free keychains",
- priceH:"Prices for businesses",
+ heroH:"Tap it —<br><em>it opens.</em>",
+ lead:"3D-printed NFC keychains. One tap of a phone — Instagram, a review, Wi-Fi or a contact.",
+ ctaSetup:"Set up keychain", ctaBiz:"For business",
+ mq:"Instagram ✦ Google review ✦ Wi-Fi without password ✦ Contact card ✦ Website ✦ Telegram ✦ ",
+ socH:"Follow us",
+ catT:"Buy in the catalogue", catS:"3 models · 12 colours · €5",
+ howK:"3 steps", howH:"How it works",
+ how1:"<b>Choose</b>The colour and shape.",
+ how2:"<b>Write</b>A link with the free NFC Tools app.",
+ how3:"<b>Tap</b>The phone opens it by itself. No apps needed.",
+ howBtn:"Step-by-step guide",
+ bizK:"For business",
+ bizH:"3 keychains with your name — free.",
+ bizP:"A customer taps their phone and lands right on your Instagram, Google review or website. Try it — if you like it, order more.",
+ bizBtn:"I want free keychains",
+ priceH:"Prices",
  p1:"5–9 pcs",p2:"10–24 pcs",p3:"25–49 pcs",p4:"50–99 pcs",p5:"100+ pcs",
- conH:"Contact us", mail:"E-mail<small>davidansarturs@gmail.com</small>", call:"Call"
+ conH:"Contact", mail:"E-mail", call:"Call"
 }};
 
 // ===== Выбор языка: ?lang= → сохранённый выбор → язык телефона → русский =====
@@ -211,9 +341,8 @@ function setLang(code){
  document.documentElement.lang=code;
  document.title=L.title;
  document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML=L[el.dataset.t]);
- document.querySelectorAll("[data-ta]").forEach(el=>el.setAttribute(el.tagName==="IMG"?"alt":"aria-label",L[el.dataset.ta]));
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===code));
- document.getElementById("setup").href="nastroika.html?lang="+code;
+ ["setup","setup2"].forEach(id=>document.getElementById(id).href="nastroika.html?lang="+code);
  try{localStorage.setItem("lang",code)}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -225,6 +354,13 @@ if(PHONE){
  document.getElementById("phoneTxt").textContent=PHONE;
  p.hidden=false;
 }
+
+// ===== Плавное появление блоков при прокрутке =====
+const items=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+ items.forEach(el=>io.observe(el));
+}else items.forEach(el=>el.classList.add("in"));
 
 setLang(startLang());
 </script>
